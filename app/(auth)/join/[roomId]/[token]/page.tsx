@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react'
 import { useRouter, useParams } from 'next/navigation'
-import { Users, User, AlertCircle, ArrowRight, ShieldAlert, Smartphone, UserCheck, Sparkles } from 'lucide-react'
+import { Users, User, AlertCircle, ArrowRight, ShieldAlert, ShieldCheck, Smartphone, UserCheck, Sparkles } from 'lucide-react'
 import { joinRoom, validateInviteToken, checkExistingDeviceMember, isMemberNameTaken } from '@/lib/auth'
 import { useSession } from '@/context/SessionContext'
 import type { Room, Member } from '@/types/database'
@@ -86,9 +86,9 @@ export default function JoinRoomPage() {
         if (taken) {
           setErrors(prev => ({
             ...prev,
-            name: `Nama '${trimmed}' sudah dipakai di room ini, coba nama lain ya 😊`,
+            name: `Nama '${trimmed}' sudah dipakai di room ini, coba nama lain ya.`,
           }))
-          setNameSuggestions([`${trimmed}2`, `${trimmed}_`, `${trimmed} B`, `${trimmed} ✨`])
+          setNameSuggestions([`${trimmed}2`, `${trimmed}_`, `${trimmed} B`, `${trimmed} 3`])
         } else {
           setErrors(prev => ({ ...prev, name: undefined }))
           setNameSuggestions([])
@@ -414,7 +414,10 @@ export default function JoinRoomPage() {
         )}
 
         <p className="text-center text-[11px] text-[var(--text-muted)] mt-4 max-w-xs mx-auto leading-relaxed">
-          🔒 Link ini bersifat pribadi. Tolong jangan disebar ke luar circle.
+          <span className="inline-flex items-start justify-center gap-1.5">
+            <ShieldCheck className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
+            <span>Link ini bersifat pribadi. Tolong jangan disebar ke luar circle.</span>
+          </span>
         </p>
       </div>
     </main>

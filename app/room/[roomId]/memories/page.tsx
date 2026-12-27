@@ -23,6 +23,12 @@ import {
   ChevronLeft,
   ChevronRight,
   Download,
+  Coffee,
+  Plane,
+  Utensils,
+  PartyPopper,
+  Shuffle,
+  Tag,
 } from 'lucide-react'
 import { useSession } from '@/context/SessionContext'
 import {
@@ -493,12 +499,12 @@ export default function MemoriesPage() {
   }
 
   const FILTER_ITEMS = [
-    { id: 'all', label: '✨ Semua Momen' },
-    { id: 'Nongkrong', label: '☕ Nongkrong', bg: CATEGORY_STYLES['Nongkrong']?.bg, text: CATEGORY_STYLES['Nongkrong']?.text },
-    { id: 'Liburan', label: '🏖️ Liburan', bg: CATEGORY_STYLES['Liburan']?.bg, text: CATEGORY_STYLES['Liburan']?.text },
-    { id: 'Kuliner', label: '🍕 Kuliner', bg: CATEGORY_STYLES['Kuliner']?.bg, text: CATEGORY_STYLES['Kuliner']?.text },
-    { id: 'Perayaan', label: '🎉 Perayaan', bg: CATEGORY_STYLES['Perayaan']?.bg, text: CATEGORY_STYLES['Perayaan']?.text },
-    { id: 'Random', label: '✨ Random', bg: CATEGORY_STYLES['Random']?.bg, text: CATEGORY_STYLES['Random']?.text },
+    { id: 'all', label: 'Semua Momen', icon: Camera },
+    { id: 'Nongkrong', label: 'Nongkrong', icon: Coffee, bg: CATEGORY_STYLES['Nongkrong']?.bg, text: CATEGORY_STYLES['Nongkrong']?.text },
+    { id: 'Liburan', label: 'Liburan', icon: Plane, bg: CATEGORY_STYLES['Liburan']?.bg, text: CATEGORY_STYLES['Liburan']?.text },
+    { id: 'Kuliner', label: 'Kuliner', icon: Utensils, bg: CATEGORY_STYLES['Kuliner']?.bg, text: CATEGORY_STYLES['Kuliner']?.text },
+    { id: 'Perayaan', label: 'Perayaan', icon: PartyPopper, bg: CATEGORY_STYLES['Perayaan']?.bg, text: CATEGORY_STYLES['Perayaan']?.text },
+    { id: 'Random', label: 'Random', icon: Shuffle, bg: CATEGORY_STYLES['Random']?.bg, text: CATEGORY_STYLES['Random']?.text },
   ]
 
   const filteredMemories = filterCategory === 'all'
@@ -513,7 +519,8 @@ export default function MemoriesPage() {
           text: 'Koleksi Momen Bahagia',
           icon: Sparkles,
         }}
-        title="📸 Galeri Kenangan Bersama"
+        titleIcon={Camera}
+        title="Galeri Kenangan Bersama"
         description="Setiap gambar menyimpan ribuan tawa dan cerita indah yang kita lalui bersama."
         cta={{
           label: 'Tambah Kenangan Baru',
@@ -869,11 +876,11 @@ export default function MemoriesPage() {
                         : 'bg-[var(--surface-elevated)] border border-[var(--border)] focus:border-[var(--joy-peach)] focus:ring-2 focus:ring-[var(--joy-yellow)]/40'
                     }`}
                   >
-                    <option value="Nongkrong">☕ Nongkrong</option>
-                    <option value="Liburan">🏖️ Liburan</option>
-                    <option value="Kuliner">🍕 Kuliner</option>
-                    <option value="Perayaan">🎉 Perayaan</option>
-                    <option value="Random">✨ Random</option>
+                    <option value="Nongkrong">Nongkrong</option>
+                    <option value="Liburan">Liburan</option>
+                    <option value="Kuliner">Kuliner</option>
+                    <option value="Perayaan">Perayaan</option>
+                    <option value="Random">Random</option>
                   </select>
                   {addErrors.category && (
                     <p className="mt-1.5 text-[11px] text-[#e05252] font-medium flex items-center gap-1">
@@ -1144,11 +1151,11 @@ export default function MemoriesPage() {
                         : 'bg-[var(--surface-elevated)] border border-[var(--border)] focus:border-[var(--joy-peach)] focus:ring-2 focus:ring-[var(--joy-yellow)]/40'
                     }`}
                   >
-                    <option value="Nongkrong">☕ Nongkrong</option>
-                    <option value="Liburan">🏖️ Liburan</option>
-                    <option value="Kuliner">🍕 Kuliner</option>
-                    <option value="Perayaan">🎉 Perayaan</option>
-                    <option value="Random">✨ Random</option>
+                    <option value="Nongkrong">Nongkrong</option>
+                    <option value="Liburan">Liburan</option>
+                    <option value="Kuliner">Kuliner</option>
+                    <option value="Perayaan">Perayaan</option>
+                    <option value="Random">Random</option>
                   </select>
                   {editErrors.category && (
                     <p className="mt-1.5 text-[11px] text-[#e05252] font-medium flex items-center gap-1">
@@ -1340,10 +1347,24 @@ export default function MemoriesPage() {
             </div>
 
             <div className="bg-[var(--surface-elevated)] p-3 rounded-2xl text-[11px] text-left space-y-1 text-[var(--text-secondary)]">
-              <p>📅 <strong>Tanggal:</strong> {editDate}</p>
-              <p>🏷️ <strong>Kategori:</strong> {editCategory}</p>
-              <p>🖼️ <strong>Total Foto:</strong> {existingPhotos.length + newEditFiles.length} foto</p>
-              {editLocation && <p>📍 <strong>Lokasi:</strong> {editLocation}</p>}
+              <p className="inline-flex items-center gap-1.5">
+                <Calendar className="w-3 h-3" aria-hidden="true" />
+                <strong>Tanggal:</strong> {editDate}
+              </p>
+              <p className="inline-flex items-center gap-1.5">
+                <Tag className="w-3 h-3" aria-hidden="true" />
+                <strong>Kategori:</strong> {editCategory}
+              </p>
+              <p className="inline-flex items-center gap-1.5">
+                <ImageIcon className="w-3 h-3" aria-hidden="true" />
+                <strong>Total Foto:</strong> {existingPhotos.length + newEditFiles.length} foto
+              </p>
+              {editLocation && (
+                <p className="inline-flex items-center gap-1.5">
+                  <MapPin className="w-3 h-3" aria-hidden="true" />
+                  <strong>Lokasi:</strong> {editLocation}
+                </p>
+              )}
             </div>
 
             <div className="flex items-center gap-2 pt-2">

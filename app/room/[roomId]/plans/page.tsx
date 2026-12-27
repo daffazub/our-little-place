@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react'
 import { useParams } from 'next/navigation'
-import { Calendar, Plus, MapPin, Clock, CheckCircle2, Circle, X, Loader2, Sparkles, AlertCircle } from 'lucide-react'
+import { Calendar, Plus, MapPin, Clock, CheckCircle2, Circle, X, Loader2, Sparkles, AlertCircle, ListFilter } from 'lucide-react'
 import { useSession } from '@/context/SessionContext'
 import {
   collection,
@@ -133,9 +133,9 @@ export default function PlansPage() {
     : plans.filter(p => p.status === activeTab)
 
   const PLAN_FILTER_TABS = [
-    { id: 'all', label: `✨ Semua (${plans.length})` },
-    { id: 'upcoming', label: `⏳ Akan Datang (${plans.filter(p => p.status === 'upcoming').length})` },
-    { id: 'completed', label: `✅ Terlaksana (${plans.filter(p => p.status === 'completed').length})` },
+    { id: 'all', label: `Semua (${plans.length})`, icon: ListFilter },
+    { id: 'upcoming', label: `Akan Datang (${plans.filter(p => p.status === 'upcoming').length})`, icon: Clock },
+    { id: 'completed', label: `Terlaksana (${plans.filter(p => p.status === 'completed').length})`, icon: CheckCircle2 },
   ]
 
   return (
@@ -149,7 +149,8 @@ export default function PlansPage() {
           textColor: '#78350f',
           borderColor: 'rgba(255, 217, 125, 0.45)',
         }}
-        title="📅 Agenda & Rencana"
+        titleIcon={Calendar}
+        title="Agenda & Rencana"
         description="Bucket list, jadwal kumpul, dan rencana petualangan kita berikutnya."
         cta={{
           label: 'Rencana Baru',

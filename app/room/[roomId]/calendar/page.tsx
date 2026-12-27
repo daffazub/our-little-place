@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react'
 import { useParams } from 'next/navigation'
-import { Calendar as CalendarIcon, Plus, Gift, X, Loader2, Sparkles, Heart } from 'lucide-react'
+import { Calendar as CalendarIcon, Plus, Gift, X, Loader2, Sparkles, Heart, Repeat } from 'lucide-react'
 import { useSession } from '@/context/SessionContext'
 import {
   collection,
@@ -110,7 +110,8 @@ export default function CalendarPage() {
           text: 'Momen & Hari Spesial',
           icon: Sparkles,
         }}
-        title="🎂 Kalender & Tanggal Penting"
+        titleIcon={CalendarIcon}
+        title="Kalender & Tanggal Penting"
         description="Ulang tahun, anniversary pertemanan, dan hari-hari istimewa yang wajib kita rayakan."
         cta={{
           label: 'Tambah Tanggal Penting',
@@ -197,8 +198,8 @@ export default function CalendarPage() {
                       className="inline-flex items-center gap-1 mt-2.5 text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-2xs"
                       style={{ background: 'var(--joy-yellow-light)', color: 'var(--joy-charcoal)' }}
                     >
-                      <Sparkles className="w-3 h-3 text-[var(--joy-peach)]" />
-                      Berulang Tiap Tahun 🎂
+                      <Repeat className="w-3 h-3 text-[var(--joy-peach)]" aria-hidden="true" />
+                      Berulang Tiap Tahun
                     </span>
                   )}
                 </div>

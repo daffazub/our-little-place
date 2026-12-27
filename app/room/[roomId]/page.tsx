@@ -464,10 +464,11 @@ export default function RoomDashboardPage() {
       <section>
         <div className="flex items-center justify-between mb-3">
           <h2
-            className="text-base font-bold"
+            className="flex items-center gap-2 text-base font-bold"
             style={{ color: 'var(--joy-charcoal)', fontFamily: 'var(--font-heading)' }}
           >
-            📸 Kenangan Terbaru
+            <ImageIcon className="w-4 h-4 text-[var(--joy-peach)]" aria-hidden="true" />
+            Kenangan Terbaru
           </h2>
           <Link
             href={`/room/${roomId}/memories`}
@@ -488,10 +489,11 @@ export default function RoomDashboardPage() {
       <section>
         <div className="flex items-center justify-between mb-3">
           <h2
-            className="text-base font-bold"
+            className="flex items-center gap-2 text-base font-bold"
             style={{ color: 'var(--joy-charcoal)', fontFamily: 'var(--font-heading)' }}
           >
-            📖 Cerita Terbaru
+            <BookOpen className="w-4 h-4 text-[var(--joy-peach)]" aria-hidden="true" />
+            Cerita Terbaru
           </h2>
           <Link
             href={`/room/${roomId}/stories`}

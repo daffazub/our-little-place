@@ -2,10 +2,12 @@
 
 import React, { useRef, useState, useEffect } from 'react'
 import { Filter } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 
 export interface FilterItem {
   id: string
   label: string
+  icon?: LucideIcon
   bg?: string
   text?: string
 }
@@ -65,12 +67,13 @@ export default function CategoryFilterBar({
         >
           {categories.map((cat) => {
             const isSelected = selectedId === cat.id
+            const Icon = cat.icon
             return (
               <button
                 key={cat.id}
                 type="button"
                 onClick={() => onSelect(cat.id)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer shrink-0 active:scale-95 ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer shrink-0 active:scale-95 ${
                   isSelected ? 'shadow-2xs font-bold' : 'hover:bg-black/5 text-[var(--text-secondary)]'
                 }`}
                 style={{
@@ -86,6 +89,7 @@ export default function CategoryFilterBar({
                     : '1px solid var(--border)',
                 }}
               >
+                {Icon && <Icon className="w-3.5 h-3.5" aria-hidden="true" />}
                 {cat.label}
               </button>
             )

@@ -20,6 +20,7 @@ import {
   Loader2,
   Sparkles,
   Save,
+  Crown,
 } from 'lucide-react'
 import { useSession } from '@/context/SessionContext'
 import { doc, updateDoc } from 'firebase/firestore'
@@ -134,7 +135,7 @@ export default function SettingsPage() {
       if (trimmed.toLowerCase() !== session.name.trim().toLowerCase()) {
         const taken = await isMemberNameTaken(params.roomId, trimmed, session.id)
         if (taken) {
-          setProfileError(`Nama '${trimmed}' sudah dipakai di room ini, gunakan nama lain ya 😊`)
+          setProfileError(`Nama '${trimmed}' sudah dipakai di room ini, gunakan nama lain ya.`)
           setSavingProfile(false)
           return
         }
@@ -294,7 +295,8 @@ export default function SettingsPage() {
           textColor: '#075985',
           borderColor: 'rgba(207, 232, 243, 0.9)',
         }}
-        title="⚙️ Pengaturan & Anggota"
+        titleIcon={Settings}
+        title="Pengaturan & Anggota"
         description="Kelola profil pribadimu, nama tempat kenangan, anggota yang terhubung, dan link undangan."
         cta={
           isOwner
@@ -338,7 +340,7 @@ export default function SettingsPage() {
 
             {session && (
               <span
-                className="px-3 py-1 rounded-full text-[11px] font-bold shrink-0 border"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold shrink-0 border"
                 style={
                   isOwner
                     ? {
@@ -353,7 +355,17 @@ export default function SettingsPage() {
                       }
                 }
               >
-                {isOwner ? '👑 Pemilik Room' : '🌸 Sahabat'}
+                {isOwner ? (
+                  <>
+                    <Crown className="w-3 h-3" aria-hidden="true" />
+                    Pemilik Room
+                  </>
+                ) : (
+                  <>
+                    <User className="w-3 h-3" aria-hidden="true" />
+                    Sahabat
+                  </>
+                )}
               </span>
             )}
           </div>
@@ -569,8 +581,9 @@ export default function SettingsPage() {
             <div className="p-4 rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] space-y-1">
               <p className="text-xs text-[var(--text-secondary)]">Nama Tempat:</p>
               <p className="text-base font-bold text-[var(--text-primary)]">{roomName}</p>
-              <p className="text-[11px] text-[var(--text-muted)] pt-1">
-                🔒 Hanya pembuat room yang dapat mengubah nama tempat kenangan.
+              <p className="text-[11px] text-[var(--text-muted)] pt-1 inline-flex items-start gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
+                <span>Hanya pembuat room yang dapat mengubah nama tempat kenangan.</span>
               </p>
             </div>
           )}
@@ -673,7 +686,7 @@ export default function SettingsPage() {
 
                     <div className="flex items-center gap-2 shrink-0">
                       <span
-                        className="px-2.5 py-1 rounded-full text-[10px] font-bold border"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold border"
                         style={
                           member.role === 'owner'
                             ? {
@@ -688,7 +701,17 @@ export default function SettingsPage() {
                               }
                         }
                       >
-                        {member.role === 'owner' ? '👑 Pemilik' : '🌸 Sahabat'}
+                        {member.role === 'owner' ? (
+                          <>
+                            <Crown className="w-3 h-3" aria-hidden="true" />
+                            Pemilik
+                          </>
+                        ) : (
+                          <>
+                            <User className="w-3 h-3" aria-hidden="true" />
+                            Sahabat
+                          </>
+                        )}
                       </span>
 
                       {/* Owner kick button */}

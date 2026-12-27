@@ -14,6 +14,8 @@ import {
   Gift,
   Settings,
   Home,
+  Crown,
+  Users,
 } from 'lucide-react'
 import { useSession } from '@/context/SessionContext'
 import { getActiveInviteTokens, generateInviteToken } from '@/lib/auth'
@@ -105,8 +107,18 @@ export default function RoomNavbar() {
             >
               {roomName}
             </h1>
-            <p className="text-xs truncate" style={{ color: 'var(--text-muted)' }}>
-              {session.role === 'owner' ? '👑 Pemilik Room' : '🌸 Sahabat'}
+            <p className="text-xs truncate inline-flex items-center gap-1" style={{ color: 'var(--text-muted)' }}>
+              {session.role === 'owner' ? (
+                <>
+                  <Crown className="w-3 h-3" aria-hidden="true" />
+                  Pemilik Room
+                </>
+              ) : (
+                <>
+                  <Users className="w-3 h-3" aria-hidden="true" />
+                  Sahabat
+                </>
+              )}
             </p>
           </div>
         </div>

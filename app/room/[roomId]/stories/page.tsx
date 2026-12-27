@@ -113,7 +113,8 @@ export default function StoriesPage() {
           textColor: '#1b4d3e',
           borderColor: 'rgba(168, 213, 186, 0.5)',
         }}
-        title="📖 Cerita & Jurnal Bersama"
+        titleIcon={BookOpen}
+        title="Cerita & Jurnal Bersama"
         description="Kisah perjalanan, suka duka, dan surat-surat kecil yang tak ingin kita lupakan."
         cta={{
           label: 'Tulis Cerita Baru',

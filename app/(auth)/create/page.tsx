@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { Sparkles, User, Home, ArrowRight, AlertCircle, Link as LinkIcon, X } from 'lucide-react'
+import { Sparkles, User, Home, ArrowRight, AlertCircle, Link as LinkIcon, ShieldCheck, X } from 'lucide-react'
 import { createRoom } from '@/lib/auth'
 import { useSession } from '@/context/SessionContext'
 
@@ -221,7 +221,10 @@ export default function CreateRoomPage() {
 
         {/* Security Note */}
         <p className="text-center text-[11px] text-[var(--text-muted)] mt-4 max-w-xs mx-auto leading-relaxed">
-          🔒 Keamanan bergantung pada kerahasiaan invite link. Jangan bagikan di luar lingkaran sahabat.
+          <span className="inline-flex items-start justify-center gap-1.5">
+            <ShieldCheck className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
+            <span>Keamanan bergantung pada kerahasiaan invite link. Jangan bagikan di luar lingkaran sahabat.</span>
+          </span>
         </p>
       </div>
 
