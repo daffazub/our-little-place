@@ -6,15 +6,7 @@ import { Users, User, AlertCircle, ArrowRight, ShieldAlert, ShieldCheck, Smartph
 import { joinRoom, validateInviteToken, checkExistingDeviceMember, isMemberNameTaken } from '@/lib/auth'
 import { useSession } from '@/context/SessionContext'
 import type { Room, Member } from '@/types/database'
-
-const AVATAR_OPTIONS = [
-  'https://api.dicebear.com/7.x/adventurer/svg?seed=Aria&backgroundColor=0f766e',
-  'https://api.dicebear.com/7.x/adventurer/svg?seed=Kai&backgroundColor=b45309',
-  'https://api.dicebear.com/7.x/adventurer/svg?seed=Zoe&backgroundColor=e11d48',
-  'https://api.dicebear.com/7.x/adventurer/svg?seed=Finn&backgroundColor=65a30d',
-  'https://api.dicebear.com/7.x/adventurer/svg?seed=Sky&backgroundColor=57534e',
-  'https://api.dicebear.com/7.x/adventurer/svg?seed=Jade&backgroundColor=0f766e',
-]
+import { AVATAR_GROUPS, AVATAR_OPTIONS } from '@/lib/avatars'
 
 export default function JoinRoomPage() {
   const router = useRouter()
@@ -25,7 +17,7 @@ export default function JoinRoomPage() {
   const [isValidating, setIsValidating] = useState(true)
   const [tokenValid, setTokenValid] = useState(false)
   const [memberName, setMemberName] = useState('')
-  const [selectedAvatar, setSelectedAvatar] = useState(AVATAR_OPTIONS[0])
+  const [selectedAvatar, setSelectedAvatar] = useState(AVATAR_OPTIONS[0].url)
   const [existingMember, setExistingMember] = useState<Member | null>(null)
   const [showEditProfile, setShowEditProfile] = useState(false)
   const [nameSuggestions, setNameSuggestions] = useState<string[]>([])
@@ -374,20 +366,28 @@ export default function JoinRoomPage() {
               <label className="block text-xs font-bold text-[var(--text-secondary)] mb-2 uppercase tracking-wide">
                 Pilih Avatar
               </label>
-              <div className="flex items-center gap-2.5 flex-wrap">
-                {AVATAR_OPTIONS.map((url) => (
-                  <button
-                    key={url}
-                    type="button"
-                    onClick={() => setSelectedAvatar(url)}
-                    className={`w-12 h-12 rounded-2xl overflow-hidden border-2 transition-all cursor-pointer ${
-                      selectedAvatar === url
-                        ? 'border-[var(--accent)] scale-110 shadow-md'
-                        : 'border-transparent hover:border-[var(--border-strong)]'
-                    }`}
-                  >
-                    <img src={url} alt="avatar" className="w-full h-full" />
-                  </button>
+              <div className="space-y-3">
+                {AVATAR_GROUPS.map((group) => (
+                  <div key={group.id} role="group" aria-label={`Avatar ${group.label}`}>
+                    <div className="flex items-center gap-2.5 flex-wrap">
+                      {group.avatars.map(({ name, url }) => (
+                        <button
+                          key={url}
+                          type="button"
+                          aria-label={`Pilih avatar ${name} (${group.label})`}
+                          aria-pressed={selectedAvatar === url}
+                          onClick={() => setSelectedAvatar(url)}
+                          className={`w-12 h-12 rounded-2xl overflow-hidden border-2 transition-all cursor-pointer ${
+                            selectedAvatar === url
+                              ? 'border-[var(--accent)] scale-110 shadow-md'
+                              : 'border-transparent hover:border-[var(--border-strong)]'
+                          }`}
+                        >
+                          <img src={url} alt="" className="w-full h-full" />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>

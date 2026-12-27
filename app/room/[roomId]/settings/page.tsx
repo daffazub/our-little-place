@@ -36,21 +36,7 @@ import {
 import type { Member, InviteToken } from '@/types/database'
 import { useToast } from '@/context/ToastContext'
 import PageHeaderCard from '@/components/ui/PageHeaderCard'
-
-const AVATAR_OPTIONS = [
-  'https://api.dicebear.com/7.x/adventurer/svg?seed=Felix&backgroundColor=0f766e',
-  'https://api.dicebear.com/7.x/adventurer/svg?seed=Lily&backgroundColor=b45309',
-  'https://api.dicebear.com/7.x/adventurer/svg?seed=Max&backgroundColor=e11d48',
-  'https://api.dicebear.com/7.x/adventurer/svg?seed=Nova&backgroundColor=65a30d',
-  'https://api.dicebear.com/7.x/adventurer/svg?seed=Luna&backgroundColor=57534e',
-  'https://api.dicebear.com/7.x/adventurer/svg?seed=Star&backgroundColor=0f766e',
-  'https://api.dicebear.com/7.x/adventurer/svg?seed=Aria&backgroundColor=0f766e',
-  'https://api.dicebear.com/7.x/adventurer/svg?seed=Kai&backgroundColor=b45309',
-  'https://api.dicebear.com/7.x/adventurer/svg?seed=Zoe&backgroundColor=e11d48',
-  'https://api.dicebear.com/7.x/adventurer/svg?seed=Finn&backgroundColor=65a30d',
-  'https://api.dicebear.com/7.x/adventurer/svg?seed=Sky&backgroundColor=57534e',
-  'https://api.dicebear.com/7.x/adventurer/svg?seed=Jade&backgroundColor=0f766e',
-]
+import { AVATAR_GROUPS, AVATAR_OPTIONS } from '@/lib/avatars'
 
 export default function SettingsPage() {
   const params = useParams<{ roomId: string }>()
@@ -83,7 +69,7 @@ export default function SettingsPage() {
   useEffect(() => {
     if (session) {
       setMyName(session.name || '')
-      setMyAvatar(session.avatar_url || AVATAR_OPTIONS[0])
+      setMyAvatar(session.avatar_url || AVATAR_OPTIONS[0].url)
       if (session.room?.name) {
         setRoomName(session.room.name)
       }
@@ -396,38 +382,44 @@ export default function SettingsPage() {
                 </div>
 
                 {/* Avatar Grid Selection */}
-                <div className="flex-1 min-w-[240px]">
-                  <div className="grid grid-cols-6 sm:grid-cols-12 gap-2">
-                    {AVATAR_OPTIONS.map((avatar, idx) => {
-                      const isSelected = myAvatar === avatar
-                      return (
-                        <button
-                          key={idx}
-                          type="button"
-                          onClick={() => {
-                            setMyAvatar(avatar)
-                            setProfileError('')
-                          }}
-                          className={`relative aspect-square rounded-2xl p-1 transition-all cursor-pointer border ${
-                            isSelected
-                              ? 'scale-110 shadow-md border-[#FF8C69] bg-white ring-2 ring-[#FF8C69]/40'
-                              : 'border-[var(--border)] bg-[var(--surface-subtle)] hover:scale-105 hover:border-[var(--joy-accent-peach)]'
-                          }`}
-                        >
-                          <img
-                            src={avatar}
-                            alt={`Avatar ${idx + 1}`}
-                            className="w-full h-full object-cover rounded-xl"
-                          />
-                          {isSelected && (
-                            <div className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#FF8C69] text-white flex items-center justify-center shadow-xs">
-                              <Check className="w-2.5 h-2.5" />
-                            </div>
-                          )}
-                        </button>
-                      )
-                    })}
-                  </div>
+                <div className="flex-1 min-w-[240px] space-y-3">
+                  {AVATAR_GROUPS.map((group) => (
+                    <div key={group.id} role="group" aria-label={`Avatar ${group.label}`}>
+                      <div className="grid grid-cols-6 gap-2">
+                        {group.avatars.map(({ name, url }) => {
+                          const isSelected = myAvatar === url
+                          return (
+                            <button
+                              key={url}
+                              type="button"
+                              aria-label={`Pilih avatar ${name} (${group.label})`}
+                              aria-pressed={isSelected}
+                              onClick={() => {
+                                setMyAvatar(url)
+                                setProfileError('')
+                              }}
+                              className={`relative aspect-square rounded-2xl p-1 transition-all cursor-pointer border ${
+                                isSelected
+                                  ? 'scale-110 shadow-md border-[#FF8C69] bg-white ring-2 ring-[#FF8C69]/40'
+                                  : 'border-[var(--border)] bg-[var(--surface-subtle)] hover:scale-105 hover:border-[var(--joy-accent-peach)]'
+                              }`}
+                            >
+                              <img
+                                src={url}
+                                alt=""
+                                className="w-full h-full object-cover rounded-xl"
+                              />
+                              {isSelected && (
+                                <div className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#FF8C69] text-white flex items-center justify-center shadow-xs">
+                                  <Check className="w-2.5 h-2.5" />
+                                </div>
+                              )}
+                            </button>
+                          )
+                        })}
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
